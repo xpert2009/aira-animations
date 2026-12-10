@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background: #06060f;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  width: min(100vw, 100vh, 800px);
+  width: min(100vw, 100svh, 800px);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.start-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 6, 15, 0.18);
+}
+
+.start-screen[hidden],
+.audio-error[hidden] {
+  display: none;
+}
+
+.start-button {
+  min-width: 144px;
+  min-height: 52px;
+  border: 1px solid rgba(218, 198, 246, 0.75);
+  border-radius: 999px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #735197, #51396e);
+  box-shadow: 0 8px 32px rgba(135, 95, 175, 0.35);
+  color: #fff;
+  font: italic 20px Georgia, "Times New Roman", serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.start-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.start-button:focus-visible {
+  outline: 3px solid #e8d8ff;
+  outline-offset: 4px;
+}
+
+.audio-error {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  margin: 0;
+  color: #f0eef8;
+  font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-button {
+    transition: none;
+  }
+}
